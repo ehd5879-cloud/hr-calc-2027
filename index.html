@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 올인원 노무·급여 계산기｜실업급여·연차수당·퇴직금·주휴수당</title>
+<meta name="description" content="2027년 최신 노동법과 최저임금(10,700원)을 반영한 직장인 필수 계산기. 실업급여·연차수당·퇴직금·통상임금·주휴수당을 입력 즉시 무료로 계산하고 예상 금액을 확인하세요.">
+<meta name="keywords" content="2027 실업급여 계산기, 실업급여 계산, 퇴사 후 실업급여 얼마 받나요, 자발적 퇴사 실업급여 받을 수 있나요, 50세 이상 실업급여 지급기간 계산, 2027 연차수당 계산기, 연차수당 계산, 연차수당 1일 얼마 계산, 퇴사할 때 남은 연차수당 계산, 1년 미만 연차수당 계산, 퇴직금 계산기, 2027 퇴직금 계산, 퇴직금 1년 계산, 퇴직금 세후 실수령액 계산, 퇴직금 중간정산 후 재계산, 2027 주휴수당 계산기, 주휴수당 계산, 통상임금 계산기, 주 15시간 미만 주휴수당, 월급제 통상임금 시간급 계산, 2027 최저임금 10700원">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F294A">
+<meta name="author" content="올인원 노무·급여 계산기 2027">
+<!-- GitHub Pages 실배포 주소: https://ehd5879-cloud.github.io/hr-calc-2027/ -->
+<link rel="canonical" href="https://ehd5879-cloud.github.io/hr-calc-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="올인원 노무·급여 계산기 2027">
+<meta property="og:title" content="몰라서 못 받는 내 돈 | 2027 올인원 노무·급여 계산기">
+<meta property="og:description" content="실업급여·연차수당·퇴직금·통상임금·주휴수당을 2027년 최저임금 10,700원 기준으로 입력 즉시 계산합니다.">
+<meta property="og:url" content="https://ehd5879-cloud.github.io/hr-calc-2027/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="몰라서 못 받는 내 돈 | 2027 올인원 노무·급여 계산기">
+<meta name="twitter:description" content="실업급여·연차수당·퇴직금·통상임금·주휴수당을 2027년 기준으로 바로 계산하세요.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+
+<!--
+  앱 웹뷰(원스토어) 분기 메모
+  - UA에 AllInOneLaborApp/1.0 이 포함되면 앱 웹뷰로 판단합니다(js/app.js → isAppWebView()).
+  - 앱 웹뷰에서는 애드센스 <script> 를 아예 삽입하지 마세요. 일반 웹용 애드센스 코드를 WebView에 그대로 띄우는 것은
+    애드센스 정책상 금지되어 있습니다(계정 제한 위험). 앱에서는 네이티브 AdMob 배너/전면만 사용합니다.
+  - 웹 브라우저 접속에서만 애드센스 코드를 넣고, 웹뷰에서는 .in-app-webview 클래스로 .ad-slot 을 숨깁니다.
+-->
+
+<!-- 구조화 데이터 1: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "올인원 노무·급여 계산기 2027",
+  "alternateName": "몰라서 못 받는 내 돈 — 2027 노무·급여 계산기",
+  "url": "https://ehd5879-cloud.github.io/hr-calc-2027/",
+  "description": "2027년 대한민국 최저임금·근로기준법·고용보험법 기준으로 실업급여(구직급여), 연차수당, 퇴직금, 통상임금·주휴수당을 입력 즉시 계산하는 무료 웹 계산기입니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, Android, iOS",
+  "browserRequirements": "JavaScript 지원 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "실업급여(구직급여) 계산기 — 2027년 1일 하한 68,480원·상한 70,568원 자동 적용, 이직일 기준 2026년 종전 기준 분기",
+    "연차수당 계산기 — 1년 미만 월차 최대 11일, 1년 이상 15~25일 자동 산출",
+    "퇴직금 계산기 — 최근 3개월 평균임금, 연간 상여금·연차수당 3/12 가산, 통상임금 하한 비교",
+    "통상임금·주휴수당 계산기 — 2027년 최저임금 미달 경고, 고정성 요건 폐지(대법원 2024. 12. 19. 선고 전원합의체 판결) 기준"
+  ],
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01"
+}
+</script>
+<!-- 구조화 데이터 2: FAQPage (화면의 실무 FAQ 16문항과 동일 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "자발적으로 퇴사해도 실업급여를 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로 본인이 개인 사정으로 퇴사하면 실업급여를 받기 어렵습니다. 다만 임금체불, 최저임금 미달, 직장 내 괴롭힘, 사업장 이전에 따른 통근 곤란, 질병으로 인한 업무 수행 곤란 등 정당한 이직 사유가 인정되면 자발적 퇴사라도 수급할 수 있습니다. 단순히 사유가 있다는 것만으로 인정되는 것은 아니며, 진단서나 임금명세서, 사업주 확인서 등 객관적인 자료가 필요할 수 있습니다. 퇴사하기 전에 고용센터(1350)에 상황을 설명하고 수급 가능성을 확인하는 편이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여를 받으려면 고용보험에 180일만 가입하면 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "고용보험 가입기간이 아니라 정확히는 이직 전 기준기간에 산정한 피보험 단위기간이 180일 이상이어야 합니다. 일반 근로자는 원칙적으로 이직 전 18개월 동안 피보험 단위기간을 합산하며, 유급으로 처리되는 날은 포함되지만 무급휴무일 등은 제외될 수 있습니다. 따라서 6개월 근무했다고 무조건 180일이 채워지는 것은 아닙니다. 이전 직장의 고용보험 가입기간도 법정 요건에 따라 합산할 수 있으므로 고용보험 이력을 함께 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "만 50세가 넘으면 실업급여를 더 오래 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 이직 당시 만 나이와 고용보험 피보험기간에 따라 지급일수가 달라집니다. 50세 미만은 가입기간에 따라 120~240일, 50세 이상은 120~270일까지 받을 수 있습니다. 예를 들어 피보험기간이 10년 이상이면 50세 미만은 240일, 50세 이상은 270일입니다. 장애인도 법령에서 정한 기준에 따라 50세 이상 구간을 적용받습니다(고용보험법 제50조 및 별표 1)." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 실업급여는 월급에 따라 얼마나 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "구직급여는 원칙적으로 퇴직 전 평균임금의 60%를 기준으로 하루 지급액을 산정하되, 법에서 정한 상·하한액이 적용됩니다. 2027년 최저임금은 시간당 10,700원이므로 1일 8시간 기준 하한액은 68,480원(최저임금의 80%)이고 상한액은 70,568원입니다(고용보험법 시행령 제68조, 대통령령 제37052호, 2026. 12. 31. 공포·2027. 1. 1. 시행). 상한액은 시행령 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 값이며 보도자료의 하한액 103% 단순 계산(70,534원)과는 34원 차이가 있습니다. 2026년 12월 31일 이전 이직자는 종전 상한 68,100원·하한 66,048원이 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입사한 지 1년이 안 됐는데 연차수당을 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 근로기준법 제60조 제2항에 따라 입사 후 1개월을 개근할 때마다 유급휴가 1일이 발생합니다(최대 11일). 예를 들어 입사 후 6개월 동안 매월 개근했다면 연차 6일이 발생하는 방식입니다. 다만 1년 미만 근로자의 월 단위 연차는 최초 1년의 근로가 끝날 때까지 행사해야 하고, 사용하지 않으면 소멸하는 구조라 퇴사 전에 미사용분 정산을 확인하는 것이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 이상 근무하면 연차가 무조건 15개 발생하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1년간 출근율이 80% 이상이면 근로기준법 제60조 제1항에 따라 15일의 연차가 발생합니다. 출근율이 80% 미만이면 1개월 개근할 때마다 1일의 연차를 부여하는 방식으로 계산합니다. 또한 3년 이상 계속 근무하면 최초 1년을 초과한 근속연수에 대해 2년마다 1일씩 가산되고 총 연차는 최대 25일까지 늘어납니다. 참고로 연차휴가 규정은 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조)." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴사할 때 사용하지 않은 연차는 모두 돈으로 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직할 때 사용하지 못한 연차가 남아 있다면 원칙적으로 미사용 연차수당을 정산받을 수 있습니다. 다만 근로기준법 제61조에 따른 연차 사용촉진 절차를 회사가 법정 요건에 맞게 실시했고 근로자가 사용하지 않았다면 회사의 보상 의무가 면제될 수 있습니다. 단순히 회사가 구두로 연차 사용을 권유했다는 이유만으로 수당 지급 의무가 없어지는 것은 아닙니다. 퇴사 전에는 발생한 연차, 사용한 연차, 사용촉진 통보 내역을 함께 확인하는 것이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차수당은 기본급으로 계산하나요? 식대나 고정수당도 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연차수당은 취업규칙 등에 따라 통상임금 또는 평균임금을 기준으로 지급합니다. 통상임금으로 계산하는 경우 기본급뿐 아니라 소정근로의 대가로 정기적·일률적으로 지급하기로 한 식대나 직무수당 등도 지급 조건에 따라 포함될 수 있습니다. 급여명세서에 적혀 있는 항목이라고 무조건 제외하거나 포함하는 것은 맞지 않습니다. 2024년 12월 19일 대법원 전원합의체 판결로 종전의 고정성 요건이 폐지된 만큼, 정기적으로 지급되는 수당은 지급 조건을 기준으로 판단해야 합니다(근로기준법 제60조 제5·6항, 시행령 제6조)." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금은 1년만 근무해도 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 근로자퇴직급여 보장법 제4조와 제8조에 따라 계속근로기간이 1년 이상이고 4주간 평균하여 1주 소정근로시간이 15시간 이상이면 퇴직금 지급 대상이 됩니다. 퇴직금은 계속근로기간 1년에 대해 평균임금 30일분 이상을 기준으로 산정합니다. 반대로 근속기간이 1년 미만이거나 4주 평균 1주 소정근로시간이 15시간 미만이라면 법정 퇴직금 지급 대상에서 제외됩니다. 계약직, 아르바이트, 수습직원이라는 이유만으로 퇴직금이 제외되는 것은 아닙니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금 계산할 때 최근 3개월 월급만 입력하면 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직금은 퇴직일 이전 3개월 동안 지급된 임금 총액을 해당 기간의 총일수로 나누어 평균임금을 구하는 것이 기본입니다. 기본급 외에도 상여금이나 고정수당 등 임금에 해당하는 항목이 산정에 반영될 수 있으므로 월급만 입력하면 실제 금액과 차이가 생길 수 있습니다. 근로기준법 제2조 제2항에 따라 이렇게 계산한 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 적용합니다. 정확한 계산을 위해서는 최근 3개월 임금과 상여금, 수당 지급 내역을 함께 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금은 퇴사 후 언제까지 지급받아야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "회사는 근로자가 퇴직한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 회사의 사정으로 지급이 늦어지는 경우에는 근로자와 사용자가 지급기일 연장에 합의해야 하며, 단순히 자금 사정이 어렵다는 이유만으로 일방적으로 미룰 수는 없습니다. 지급이 계속 지연되면 지연이자가 가산되고(같은 법 제37조), 관할 고용노동관서에 임금체불 진정을 제기할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "아르바이트나 주 15시간 미만 근무자도 퇴직금을 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아르바이트라는 고용 형태만으로 퇴직금 지급 여부가 결정되지는 않습니다. 주 15시간 이상 근무하고 1년 이상 계속 근로했다면 퇴직금 지급 대상이 될 수 있습니다. 다만 4주간 평균하여 1주 소정근로시간이 15시간 미만인 기간은 퇴직금 산정용 계속근로기간에서 제외될 수 있습니다. 근무시간이 주마다 달랐다면 퇴직일을 기준으로 기간별 소정근로시간을 확인해야 하므로 전체 재직기간만 입력해서는 정확한 결과를 얻기 어렵습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 일주일에 15시간만 넘으면 무조건 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 4주간 평균하여 1주 소정근로시간이 15시간 이상이어야 합니다. 여기에 해당 주의 소정근로일을 개근해야 주휴수당이 발생합니다. 단순히 실제 근무시간이 15시간을 넘었다는 이유만으로 지급되는 것은 아니며, 계약상 정해진 소정근로시간을 기준으로 판단합니다. 주휴수당은 근로기준법 제55조 제1항에 따른 유급휴일 임금이며, 4주 평균 15시간 미만 근로자는 같은 법 제18조 제3항에 따라 적용 대상에서 제외됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 아르바이트생도 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 아르바이트생이나 단시간 근로자도 법에서 정한 주휴수당 요건을 충족하면 받을 수 있습니다. 사업장 규모가 작다는 이유만으로 주휴수당 지급 의무가 사라지는 것은 아니며, 주휴일 규정은 상시 1인 이상 사업장에도 적용됩니다. 다만 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당이 발생하지 않습니다. 근로계약서에 주휴수당을 별도로 적지 않았더라도 법정 요건을 충족하면 지급 의무가 생길 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "통상임금에는 기본급만 포함되나요? 정기상여금도 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "통상임금은 기본급이라는 명칭이 아니라 실제 지급 조건을 기준으로 판단합니다. 근로기준법 시행령 제6조에 따라 소정근로의 대가로 정기적·일률적으로 지급하기로 정한 임금이라면 통상임금에 포함될 수 있습니다. 특히 2024년 12월 19일 대법원 전원합의체 판결로 종전의 고정성 요건이 폐지되어, 이제는 고정성 충족 여부가 아니라 정기성·일률성·소정근로 대가성을 따져야 합니다. 근무일수 조건이 붙은 정기상여금도 구체적인 지급 조건과 대가성에 따라 통상임금에 포함될 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 최저임금으로 월급과 주휴수당을 계산하면 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2027년 최저임금은 시간당 10,700원입니다. 주 40시간 근무하고 주휴시간 8시간을 유급으로 인정받는 월급제 근로자의 월 환산 기준시간은 209시간이며, 이에 따른 월 최저임금은 2,236,300원입니다. 주휴수당은 별도로 월급에 더하는 것이 아니라 월급에 주휴시간에 대한 임금이 이미 포함되어 있는지 확인해야 합니다. 월급제와 시급제는 계산 방식이 다르므로 급여명세서의 기본급, 수당, 소정근로시간을 구분해서 확인하는 것이 정확합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===================== 히어로 (딥 네이비) ===================== -->
+<header class="hero-band">
+  <div class="wrap">
+    <div class="brand-row">
+      <a class="brand" href="#top" aria-label="올인원 노무·급여 계산기 2027 처음으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15v3"/></svg>
+        </span>
+        <span class="brand-name">노무·급여 계산기 <em>2027</em></span>
+      </a>
+      <span class="head-badge">2027 최저시급 <b>10,700원</b></span>
+    </div>
+    <h1>몰라서 못 받는 내 돈</h1>
+    <p class="hero-sub"><b class="hero-kicker">2027 올인원 노무·급여 계산기</b> — 실업급여·연차수당·퇴직금·통상임금·주휴수당을 2027년 시행 기준으로 입력 즉시 계산합니다. 회원가입 없이 무료입니다.</p>
+    <ul class="hero-facts" aria-label="2027년 핵심 기준값">
+      <li><span>최저임금(시급)</span><b>10,700원</b></li>
+      <li><span>월 환산(209h)</span><b>2,236,300원</b></li>
+      <li><span>구직급여 1일 하한</span><b>68,480원</b></li>
+      <li><span>구직급여 1일 상한</span><b>70,568원</b></li>
+    </ul>
+    <p class="hero-meta">최종 검수: 2027년 1월 1일 · 2027년 최저임금·고용보험법·근로기준법 기준</p>
+  </div>
+</header>
+
+<main id="top" class="wrap main-area">
+
+  <!-- ===== 광고 슬롯 ① 상단 (반응형 · 320×100 / 100~120px) =====
+    [AdSense 승인 후 1줄 교체] 아래 div.ad-slot 을 지우고 AdSense 관리 화면에서 받은 광고 코드로 교체하세요.
+    ⚠ 결과가 바뀔 때마다 adsbygoogle.push()를 다시 호출해 광고를 강제로 새로고침하지 마세요(AdSense 정책 위반).
+       광고 요청은 페이지 로드 시 1회만 합니다.
+    ⚠ 계산/입력 버튼과 24~32px 이상 여백을 두고, 결과값 바로 위에는 광고를 넣지 마세요.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div class="ad-slot ad-top" role="complementary" aria-label="광고 영역">
+    <span>광고 영역 · 반응형 <small>· AdSense 승인 후 게재</small></span>
+  </div>
+
+  <!-- ===== 탭 ===== -->
+  <nav class="tabs" role="tablist" aria-label="계산기 메뉴">
+    <button type="button" class="tab is-active" role="tab" id="tab-unemployment" aria-controls="panel-unemployment" aria-selected="true" data-tab="unemployment">실업급여</button>
+    <button type="button" class="tab" role="tab" id="tab-leave" aria-controls="panel-leave" aria-selected="false" data-tab="leave" tabindex="-1">연차수당</button>
+    <button type="button" class="tab" role="tab" id="tab-severance" aria-controls="panel-severance" aria-selected="false" data-tab="severance" tabindex="-1">퇴직금</button>
+    <button type="button" class="tab" role="tab" id="tab-ordinary" aria-controls="panel-ordinary" aria-selected="false" data-tab="ordinary" tabindex="-1">통상·주휴</button>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- ① 실업급여(구직급여) 계산기                                     -->
+  <!-- ============================================================ -->
+  <section class="panel" id="panel-unemployment" role="tabpanel" aria-labelledby="tab-unemployment">
+    <div class="calc-grid">
+      <div class="card form-card">
+        <h2 class="card-title">실업급여(구직급여) 계산기</h2>
+        <p class="card-desc">이직일 기준 자동 분기 · 2027년 1일 하한 68,480원 / 상한 70,568원 (2026. 12. 31. 이전 이직자는 종전 상한 68,100원)</p>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="u-leave">이직일 <span class="opt">선택</span></label>
+              <div class="control"><input type="date" id="u-leave" value="2027-01-01"></div>
+              <p class="hint">기준은 신청일이 아니라 이직일 · 2026. 12. 31. 이전이면 종전 기준</p>
+            </div>
+            <div class="field">
+              <label for="u-months">고용보험 가입기간</label>
+              <div class="control">
+                <input type="number" id="u-months" inputmode="numeric" min="0" max="600" step="1" value="36">
+                <span class="unit">개월</span>
+              </div>
+              <p class="hint">3년 = 36개월 · 10년 = 120개월</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label id="u-age-label">나이 (이직일 기준)</label>
+              <div class="seg" role="radiogroup" aria-labelledby="u-age-label">
+                <label class="seg-item"><input type="radio" name="u-age" value="under50" checked><span>50세 미만</span></label>
+                <label class="seg-item"><input type="radio" name="u-age" value="over50"><span>50세 이상</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label id="u-dis-label">장애인 여부</label>
+              <div class="seg" role="radiogroup" aria-labelledby="u-dis-label">
+                <label class="seg-item"><input type="radio" name="u-dis" value="no" checked><span>아니오</span></label>
+                <label class="seg-item"><input type="radio" name="u-dis" value="yes"><span>장애인</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="u-wage">퇴직 전 3개월 평균 월급</label>
+            <div class="control">
+              <input type="text" id="u-wage" inputmode="numeric" data-money autocomplete="off" value="3,500,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">세전 · 상여 포함 3개월 평균 월급</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card result-card" aria-live="polite">
+        <p class="eyebrow">총 예상 수령액</p>
+        <strong class="amount" id="u-total">—</strong>
+        <div class="chips" id="u-chips"></div>
+        <div class="result-warn" id="u-warn" hidden></div>
+        <dl class="breakdown" id="u-break"></dl>
+        <p class="result-note" id="u-note">금액을 입력하면 바로 계산됩니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-copy="unemployment">결과 복사</button>
+          <button type="button" class="btn btn-ghost" data-share="unemployment">공유</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===== 광고 슬롯 ② 결과 카드 아래 (300×250) =====
+      결과 카드의 복사/공유 버튼과 28px 이상 여백을 둔 자리입니다(.ad-mid margin-top:28px).
+      [AdSense 승인 후 1줄 교체] 아래 div.ad-slot 을 AdSense 광고 코드로 교체하세요.
+      ⚠ 결과마다 adsbygoogle.push()로 광고를 강제 리프레시하지 마세요. 페이지 로드 시 1회만 요청합니다.
+    -->
+    <div class="ad-slot ad-mid" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 300×250 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+
+    <!-- ===== 실업급여 실무 FAQ ===== -->
+    <section class="card faq-card" aria-labelledby="u-faq-title">
+      <h3 class="faq-title" id="u-faq-title">실무 팁 · 자주 묻는 질문</h3>
+      <details>
+        <summary>자발적으로 퇴사해도 실업급여를 받을 수 있나요?</summary>
+        <p>원칙적으로 본인이 개인 사정으로 퇴사하면 실업급여를 받기 어렵습니다. 다만 임금체불, 최저임금 미달, 직장 내 괴롭힘, 사업장 이전에 따른 통근 곤란, 질병으로 인한 업무 수행 곤란 등 정당한 이직 사유가 인정되면 자발적 퇴사라도 수급할 수 있습니다. 단순히 사유가 있다는 것만으로 인정되는 것은 아니며, 진단서나 임금명세서, 사업주 확인서 등 객관적인 자료가 필요할 수 있습니다. 퇴사하기 전에 고용센터(1350)에 상황을 설명하고 수급 가능성을 확인하는 편이 좋습니다.</p>
+      </details>
+      <details>
+        <summary>실업급여를 받으려면 고용보험에 180일만 가입하면 되나요?</summary>
+        <p>고용보험 가입기간이 아니라 정확히는 이직 전 기준기간에 산정한 피보험 단위기간이 180일 이상이어야 합니다. 일반 근로자는 원칙적으로 이직 전 18개월 동안 피보험 단위기간을 합산하며, 유급으로 처리되는 날은 포함되지만 무급휴무일 등은 제외될 수 있습니다. 따라서 6개월 근무했다고 무조건 180일이 채워지는 것은 아닙니다. 이전 직장의 고용보험 가입기간도 법정 요건에 따라 합산할 수 있으므로 고용보험 이력을 함께 확인해야 합니다.</p>
+      </details>
+      <details>
+        <summary>만 50세가 넘으면 실업급여를 더 오래 받을 수 있나요?</summary>
+        <p>네. 이직 당시 만 나이와 고용보험 피보험기간에 따라 지급일수가 달라집니다. 50세 미만은 가입기간에 따라 120~240일, 50세 이상은 120~270일까지 받을 수 있습니다. 예를 들어 피보험기간이 10년 이상이면 50세 미만은 240일, 50세 이상은 270일입니다. 장애인도 법령에서 정한 기준에 따라 50세 이상 구간을 적용받습니다. (근거: 고용보험법 제50조 및 별표 1)</p>
+      </details>
+      <details>
+        <summary>2027년 실업급여는 월급에 따라 얼마나 받을 수 있나요?</summary>
+        <p>구직급여는 원칙적으로 퇴직 전 평균임금의 60%를 기준으로 하루 지급액을 산정하되, 법에서 정한 상·하한액이 적용됩니다. 2027년 최저임금은 시간당 10,700원이므로 1일 8시간 기준 하한액은 <b>68,480원</b>(최저임금의 80%)이고 상한액은 <b>70,568원</b>입니다(고용보험법 시행령 제68조, 대통령령 제37052호, 2026. 12. 31. 공포·2027. 1. 1. 시행). 상한액은 시행령 산식(최저임금 × 8시간 × 1.374 × 60%)으로 계산한 값이며 보도자료의 ‘하한액 103%’ 단순 계산(70,534원)과는 34원 차이가 있습니다. 2026년 12월 31일 이전 이직자는 종전 상한 68,100원·하한 66,048원이 적용됩니다.</p>
+      </details>
+    </section>
+
+    <!-- ===== 광고 슬롯 ③ 콘텐츠 하단 (인아티클·인피드 / 반응형) =====
+      [AdSense 승인 후 1줄 교체] 인아티클/인피드 광고 코드로 교체하세요(페이지 로드 시 1회 요청).
+    -->
+    <div class="ad-slot ad-inline" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 · 인아티클 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ② 연차수당 계산기                                              -->
+  <!-- ============================================================ -->
+  <section class="panel" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
+    <div class="calc-grid">
+      <div class="card form-card">
+        <h2 class="card-title">연차수당 계산기</h2>
+        <p class="card-desc">입사일 기준 자동 산출 · 1년 미만 월차(최대 11일), 1년 이상 15~25일</p>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="l-hire">입사일</label>
+              <div class="control"><input type="date" id="l-hire" value="2023-01-01"></div>
+            </div>
+            <div class="field">
+              <label for="l-base">기준일</label>
+              <div class="control"><input type="date" id="l-base" value="2027-01-01"></div>
+              <p class="hint">연차수당을 계산할 날짜(보통 오늘)</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="l-used">사용한 연차</label>
+              <div class="control">
+                <input type="number" id="l-used" inputmode="decimal" min="0" max="40" step="0.5" value="5">
+                <span class="unit">일</span>
+              </div>
+              <p class="hint">반차는 0.5일로 입력</p>
+            </div>
+            <div class="field">
+              <label for="l-override">발생 연차 직접 입력 <span class="opt">선택</span></label>
+              <div class="control">
+                <input type="number" id="l-override" inputmode="decimal" min="0" max="40" step="1" placeholder="자동 계산" value="">
+                <span class="unit">일</span>
+              </div>
+              <p class="hint">비워 두면 근속기간으로 자동 산출</p>
+            </div>
+          </div>
+          <div class="field">
+            <label id="l-wtype-label">통상임금 입력 방식</label>
+            <div class="seg" role="radiogroup" aria-labelledby="l-wtype-label">
+              <label class="seg-item"><input type="radio" name="l-wtype" value="hourly" checked><span>시급으로 입력</span></label>
+              <label class="seg-item"><input type="radio" name="l-wtype" value="monthly"><span>월급으로 입력 (÷209h)</span></label>
+            </div>
+          </div>
+          <div class="field" id="l-field-hourly">
+            <label for="l-hourly">통상시급</label>
+            <div class="control">
+              <input type="text" id="l-hourly" inputmode="numeric" data-money autocomplete="off" value="12,000">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field" id="l-field-monthly" hidden>
+            <label for="l-monthly">월 통상임금 (기본급 + 고정수당)</label>
+            <div class="control">
+              <input type="text" id="l-monthly" inputmode="numeric" data-money autocomplete="off" value="3,000,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">월 통상임금 ÷ 209시간 × 8시간 = 1일 통상임금</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card result-card" aria-live="polite">
+        <p class="eyebrow">예상 연차수당</p>
+        <strong class="amount" id="l-total">—</strong>
+        <div class="chips" id="l-chips"></div>
+        <div class="result-warn" id="l-warn" hidden></div>
+        <dl class="breakdown" id="l-break"></dl>
+        <p class="result-note" id="l-note">입사일과 기준일을 확인하면 바로 계산됩니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-copy="leave">결과 복사</button>
+          <button type="button" class="btn btn-ghost" data-share="leave">공유</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-mid" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 300×250 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+
+    <section class="card faq-card" aria-labelledby="l-faq-title">
+      <h3 class="faq-title" id="l-faq-title">실무 팁 · 자주 묻는 질문</h3>
+      <details>
+        <summary>입사한 지 1년이 안 됐는데 연차수당을 받을 수 있나요?</summary>
+        <p>네. 근로기준법 제60조 제2항에 따라 입사 후 1개월을 개근할 때마다 유급휴가 1일이 발생합니다(최대 11일). 예를 들어 입사 후 6개월 동안 매월 개근했다면 연차 6일이 발생하는 방식입니다. 다만 1년 미만 근로자의 월 단위 연차는 최초 1년의 근로가 끝날 때까지 행사해야 하고, 사용하지 않으면 소멸하는 구조라 퇴사 전에 미사용분 정산을 확인하는 것이 좋습니다.</p>
+      </details>
+      <details>
+        <summary>1년 이상 근무하면 연차가 무조건 15개 발생하나요?</summary>
+        <p>1년간 출근율이 80% 이상이면 근로기준법 제60조 제1항에 따라 15일의 연차가 발생합니다. 출근율이 80% 미만이면 1개월 개근할 때마다 1일의 연차를 부여하는 방식으로 계산합니다. 또한 3년 이상 계속 근무하면 최초 1년을 초과한 근속연수에 대해 2년마다 1일씩 가산되고 총 연차는 최대 25일까지 늘어납니다. 참고로 연차휴가 규정은 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조).</p>
+      </details>
+      <details>
+        <summary>퇴사할 때 사용하지 않은 연차는 모두 돈으로 받을 수 있나요?</summary>
+        <p>퇴직할 때 사용하지 못한 연차가 남아 있다면 원칙적으로 미사용 연차수당을 정산받을 수 있습니다. 다만 근로기준법 제61조에 따른 연차 사용촉진 절차를 회사가 법정 요건에 맞게 실시했고 근로자가 사용하지 않았다면 회사의 보상 의무가 면제될 수 있습니다. 단순히 회사가 구두로 연차 사용을 권유했다는 이유만으로 수당 지급 의무가 없어지는 것은 아닙니다. 퇴사 전에는 발생한 연차, 사용한 연차, 사용촉진 통보 내역을 함께 확인하는 것이 좋습니다.</p>
+      </details>
+      <details>
+        <summary>연차수당은 기본급으로 계산하나요? 식대나 고정수당도 포함되나요?</summary>
+        <p>연차수당은 취업규칙 등에 따라 통상임금 또는 평균임금을 기준으로 지급합니다. 통상임금으로 계산하는 경우 기본급뿐 아니라 소정근로의 대가로 정기적·일률적으로 지급하기로 한 식대나 직무수당 등도 지급 조건에 따라 포함될 수 있습니다. 급여명세서에 적혀 있는 항목이라고 무조건 제외하거나 포함하는 것은 맞지 않습니다. 2024년 12월 19일 대법원 전원합의체 판결로 종전의 ‘고정성’ 요건이 폐지된 만큼, 정기적으로 지급되는 수당은 지급 조건을 기준으로 판단해야 합니다. (근로기준법 제60조 제5·6항, 시행령 제6조)</p>
+      </details>
+    </section>
+
+    <div class="ad-slot ad-inline" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 · 인아티클 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ③ 퇴직금 계산기                                                -->
+  <!-- ============================================================ -->
+  <section class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
+    <div class="calc-grid">
+      <div class="card form-card">
+        <h2 class="card-title">퇴직금 계산기</h2>
+        <p class="card-desc">1일 평균임금 × 30일 × 재직일수 ÷ 365 · 통상임금 하한 자동 비교</p>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="s-hire">입사일</label>
+              <div class="control"><input type="date" id="s-hire" value="2022-07-01"></div>
+            </div>
+            <div class="field">
+              <label for="s-retire">퇴직일</label>
+              <div class="control"><input type="date" id="s-retire" value="2027-01-01"></div>
+              <p class="hint">마지막 근무일 다음 날(근로관계 종료일)</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="s-w3">최근 3개월 급여 합계</label>
+            <div class="control">
+              <input type="text" id="s-w3" inputmode="numeric" data-money autocomplete="off" value="10,500,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">세전 · 퇴직 전 3개월간 지급된 임금(기본급·수당·OT) 합계</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="s-bonus">연간 상여금 총액</label>
+              <div class="control">
+                <input type="text" id="s-bonus" inputmode="numeric" data-money autocomplete="off" value="4,000,000">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">최근 1년 지급분 · 3/12 가산</p>
+            </div>
+            <div class="field">
+              <label for="s-leave">연차수당 연간 지급액</label>
+              <div class="control">
+                <input type="text" id="s-leave" inputmode="numeric" data-money autocomplete="off" value="1,200,000">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint">최근 1년 지급분 · 3/12 가산</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="s-ord">월 통상임금 <span class="opt">선택</span></label>
+            <div class="control">
+              <input type="text" id="s-ord" inputmode="numeric" data-money autocomplete="off" placeholder="미입력 시 3개월 급여의 월평균" value="">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint">1일 통상임금 = 월 통상임금 ÷ 209시간 × 8시간 (평균임금 하한 비교용 · 미입력 시 최근 3개월 급여의 월평균으로 추정)</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card result-card" aria-live="polite">
+        <p class="eyebrow">세전 예상 퇴직금</p>
+        <strong class="amount" id="s-total">—</strong>
+        <div class="chips" id="s-chips"></div>
+        <div class="result-warn" id="s-warn" hidden></div>
+        <dl class="breakdown" id="s-break"></dl>
+        <p class="result-note" id="s-note">입사일·퇴직일을 확인하면 바로 계산됩니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-copy="severance">결과 복사</button>
+          <button type="button" class="btn btn-ghost" data-share="severance">공유</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-mid" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 300×250 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+
+    <section class="card faq-card" aria-labelledby="s-faq-title">
+      <h3 class="faq-title" id="s-faq-title">실무 팁 · 자주 묻는 질문</h3>
+      <details>
+        <summary>퇴직금은 1년만 근무해도 받을 수 있나요?</summary>
+        <p>네. 근로자퇴직급여 보장법 제4조와 제8조에 따라 계속근로기간이 1년 이상이고, 4주간 평균하여 1주 소정근로시간이 15시간 이상이면 퇴직금 지급 대상이 됩니다. 퇴직금은 계속근로기간 1년에 대해 평균임금 30일분 이상을 기준으로 산정합니다. 반대로 근속기간이 1년 미만이거나 4주 평균 1주 소정근로시간이 15시간 미만이라면 법정 퇴직금 지급 대상에서 제외됩니다. 계약직, 아르바이트, 수습직원이라는 이유만으로 퇴직금이 제외되는 것은 아닙니다.</p>
+      </details>
+      <details>
+        <summary>퇴직금 계산할 때 최근 3개월 월급만 입력하면 되나요?</summary>
+        <p>퇴직금은 퇴직일 이전 3개월 동안 지급된 임금 총액을 해당 기간의 총일수로 나누어 평균임금을 구하는 것이 기본입니다. 기본급 외에도 상여금이나 고정수당 등 임금에 해당하는 항목이 산정에 반영될 수 있으므로 월급만 입력하면 실제 금액과 차이가 생길 수 있습니다. 근로기준법 제2조 제2항에 따라 이렇게 계산한 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 적용합니다. 정확한 계산을 위해서는 최근 3개월 임금과 상여금, 수당 지급 내역을 함께 확인해야 합니다.</p>
+      </details>
+      <details>
+        <summary>퇴직금은 퇴사 후 언제까지 지급받아야 하나요?</summary>
+        <p>회사는 근로자가 퇴직한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 회사의 사정으로 지급이 늦어지는 경우에는 근로자와 사용자가 지급기일 연장에 합의해야 하며, 단순히 자금 사정이 어렵다는 이유만으로 일방적으로 미룰 수는 없습니다. 지급이 계속 지연되면 지연이자가 가산되고(같은 법 제37조), 관할 고용노동관서에 임금체불 진정을 제기할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>아르바이트나 주 15시간 미만 근무자도 퇴직금을 받을 수 있나요?</summary>
+        <p>아르바이트라는 고용 형태만으로 퇴직금 지급 여부가 결정되지는 않습니다. 주 15시간 이상 근무하고 1년 이상 계속 근로했다면 퇴직금 지급 대상이 될 수 있습니다. 다만 4주간 평균하여 1주 소정근로시간이 15시간 미만인 기간은 퇴직금 산정용 계속근로기간에서 제외될 수 있습니다. 근무시간이 주마다 달랐다면 퇴직일을 기준으로 기간별 소정근로시간을 확인해야 하므로 전체 재직기간만 입력해서는 정확한 결과를 얻기 어렵습니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot ad-inline" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 · 인아티클 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ④ 통상임금·주휴수당 계산기                                      -->
+  <!-- ============================================================ -->
+  <section class="panel" id="panel-ordinary" role="tabpanel" aria-labelledby="tab-ordinary" hidden>
+    <div class="calc-grid">
+      <div class="card form-card">
+        <h2 class="card-title">통상임금·주휴수당 계산기</h2>
+        <p class="card-desc">2027년 최저임금 10,700원 미달 자동 경고 · 대법원 2024. 12. 19. 선고 전원합의체 판결(고정성 요건 폐지) 기준</p>
+        <div class="fields">
+          <div class="field">
+            <label id="o-mode-label">임금 형태</label>
+            <div class="seg" role="radiogroup" aria-labelledby="o-mode-label">
+              <label class="seg-item"><input type="radio" name="o-mode" value="monthly" checked><span>월급제</span></label>
+              <label class="seg-item"><input type="radio" name="o-mode" value="hourly"><span>시급제</span></label>
+            </div>
+          </div>
+
+          <div id="o-group-monthly">
+            <div class="fields">
+              <div class="field-row">
+                <div class="field">
+                  <label for="o-base">기본급 (월)</label>
+                  <div class="control">
+                    <input type="text" id="o-base" inputmode="numeric" data-money autocomplete="off" value="2,400,000">
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-fixed">고정수당 (월)</label>
+                  <div class="control">
+                    <input type="text" id="o-fixed" inputmode="numeric" data-money autocomplete="off" value="200,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="hint">매월 정기·일률 지급분</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="o-hours">월 소정근로시간</label>
+                <div class="control">
+                  <input type="number" id="o-hours" inputmode="numeric" min="1" max="300" step="1" value="209">
+                  <span class="unit">시간</span>
+                </div>
+                <p class="hint">주 40시간 + 주휴 8시간 기준 209시간(기본값)</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="o-group-hourly" hidden>
+            <div class="fields">
+              <div class="field-row">
+                <div class="field">
+                  <label for="o-hourly">시급</label>
+                  <div class="control">
+                    <input type="text" id="o-hourly" inputmode="numeric" data-money autocomplete="off" value="10,700">
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="o-weekly">주 소정근로시간</label>
+                  <div class="control">
+                    <input type="number" id="o-weekly" inputmode="numeric" min="0" max="68" step="0.5" value="40">
+                    <span class="unit">시간</span>
+                  </div>
+                  <p class="hint">주 15시간 미만은 주휴수당 없음</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card result-card" aria-live="polite">
+        <p class="eyebrow">월 예상 총액 (세전)</p>
+        <strong class="amount" id="o-total">—</strong>
+        <div class="chips" id="o-chips"></div>
+        <div class="result-warn" id="o-warn" hidden></div>
+        <dl class="breakdown" id="o-break"></dl>
+        <p class="result-note" id="o-note">임금을 입력하면 바로 계산됩니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-copy="ordinary">결과 복사</button>
+          <button type="button" class="btn btn-ghost" data-share="ordinary">공유</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-mid" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 300×250 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+
+    <section class="card faq-card" aria-labelledby="o-faq-title">
+      <h3 class="faq-title" id="o-faq-title">실무 팁 · 자주 묻는 질문</h3>
+      <details>
+        <summary>주휴수당은 일주일에 15시간만 넘으면 무조건 받을 수 있나요?</summary>
+        <p>일반적으로 4주간 평균하여 1주 소정근로시간이 15시간 이상이어야 합니다. 여기에 해당 주의 소정근로일을 개근해야 주휴수당이 발생합니다. 단순히 실제 근무시간이 15시간을 넘었다는 이유만으로 지급되는 것은 아니며, 계약상 정해진 소정근로시간을 기준으로 판단합니다. 주휴수당은 근로기준법 제55조 제1항에 따른 유급휴일 임금이며, 4주 평균 15시간 미만 근로자는 같은 법 제18조 제3항에 따라 적용 대상에서 제외됩니다.</p>
+      </details>
+      <details>
+        <summary>주휴수당은 아르바이트생도 받을 수 있나요?</summary>
+        <p>네. 아르바이트생이나 단시간 근로자도 법에서 정한 주휴수당 요건을 충족하면 받을 수 있습니다. 사업장 규모가 작다는 이유만으로 주휴수당 지급 의무가 사라지는 것은 아니며, 주휴일 규정은 상시 1인 이상 사업장에도 적용됩니다. 다만 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당이 발생하지 않습니다. 근로계약서에 주휴수당을 별도로 적지 않았더라도 법정 요건을 충족하면 지급 의무가 생길 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>통상임금에는 기본급만 포함되나요? 정기상여금도 포함되나요?</summary>
+        <p>통상임금은 기본급이라는 명칭이 아니라 실제 지급 조건을 기준으로 판단합니다. 근로기준법 시행령 제6조에 따라 소정근로의 대가로 정기적·일률적으로 지급하기로 정한 임금이라면 통상임금에 포함될 수 있습니다. 특히 <b>2024년 12월 19일 대법원 전원합의체 판결로 종전의 ‘고정성’ 요건이 폐지</b>되어, 이제는 고정성 충족 여부가 아니라 정기성·일률성·소정근로 대가성을 따져야 합니다. 근무일수 조건이 붙은 정기상여금도 구체적인 지급 조건과 대가성에 따라 통상임금에 포함될 수 있습니다. (근로기준법 시행령 제6조)</p>
+      </details>
+      <details>
+        <summary>2027년 최저임금으로 월급과 주휴수당을 계산하면 얼마인가요?</summary>
+        <p>2027년 최저임금은 시간당 <b>10,700원</b>입니다. 주 40시간 근무하고 주휴시간 8시간을 유급으로 인정받는 월급제 근로자의 월 환산 기준시간은 209시간이며, 이에 따른 월 최저임금은 <b>2,236,300원</b>입니다. 주휴수당은 별도로 월급에 더하는 것이 아니라 월급에 주휴시간에 대한 임금이 이미 포함되어 있는지 확인해야 합니다. 월급제와 시급제는 계산 방식이 다르므로 급여명세서의 기본급, 수당, 소정근로시간을 구분해서 확인하는 것이 정확합니다. (고용노동부 고시 제2026-60호, 근로기준법 제55조·제18조)</p>
+      </details>
+    </section>
+
+    <div class="ad-slot ad-inline" role="complementary" aria-label="광고 영역">
+      <span>광고 영역 · 인아티클 <small>· AdSense 승인 후 게재</small></span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 약관 · 개인정보 · 면책 · 소개                                    -->
+  <!-- ============================================================ -->
+  <section class="card legal-card" id="legal" aria-labelledby="legal-title">
+    <h2 class="faq-title" id="legal-title">이용약관 · 개인정보처리방침 · 면책고지</h2>
+    <details id="terms">
+      <summary>이용약관</summary>
+      <div class="legal-body">
+        <p><b>제1조(목적)</b> 본 약관은 올인원 노무·급여 계산기 2027(이하 “서비스”)의 이용 조건과 절차를 정합니다.</p>
+        <p><b>제2조(서비스 내용)</b> 서비스는 2027년 시행 기준 법령·고시를 참고해 실업급여(구직급여), 연차수당, 퇴직금, 통상임금·주휴수당을 추정 계산하는 무료 정보 도구를 제공합니다. 회원가입 없이 이용할 수 있습니다.</p>
+        <p><b>제3조(지식재산권)</b> 서비스의 화면 구성, 문구, 계산 로직, 디자인에 대한 권리는 운영자에게 있습니다. 출처를 밝히지 않은 복제·재배포를 금합니다.</p>
+        <p><b>제4조(광고)</b> 서비스는 운영 비용 충당을 위해 제3자 광고(Google AdSense 등)를 게재할 수 있습니다. 광고주와의 거래는 이용자와 광고주 사이의 문제이며 서비스는 당사자가 아닙니다.</p>
+        <p><b>제5조(책임의 제한)</b> 서비스는 계산 결과의 정확성을 위해 최선을 다하지만, 계산값은 참고용 추정치입니다. 실제 급여·퇴직금·실업급여는 근로계약, 취업규칙, 관할 기관의 판단에 따라 달라질 수 있으며, 서비스 이용으로 발생한 손해에 대해 법령이 허용하는 범위에서 책임을 지지 않습니다.</p>
+        <p><b>제6조(약관의 변경)</b> 약관은 필요한 경우 개정될 수 있으며, 변경된 약관은 본 페이지에 게시된 때부터 효력이 발생합니다.</p>
+        <p><b>제7조(준거법)</b> 본 약관은 대한민국 법률에 따라 해석됩니다.</p>
+        <p class="legal-date">시행일: 2027년 1월 1일</p>
+      </div>
+    </details>
+    <details id="privacy">
+      <summary>개인정보처리방침</summary>
+      <div class="legal-body">
+        <p>본 서비스는 <b>회원가입·로그인이 없고, 이용자가 입력한 날짜·임금 등의 값은 서버로 전송되지 않으며 이용자의 브라우저 안에서만 계산</b>됩니다. 운영자는 입력값을 수집·저장하지 않습니다.</p>
+        <p><b>쿠키 및 제3자 광고</b> 서비스에 Google AdSense 등 제3자 광고가 게재되는 경우, Google을 포함한 제3자 광고 사업자는 이용자의 브라우저에 쿠키를 저장하거나 기기 식별자를 사용해 맞춤형 광고를 제공할 수 있습니다. Google이 광고 쿠키를 사용하는 방식과 맞춤형 광고 거부 방법은 Google 광고 설정(adssettings.google.com) 및 Google 개인정보처리방침에서 확인할 수 있습니다. 이용자는 브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다.</p>
+        <p><b>접속 기록</b> 서비스가 정적 호스팅 사업자를 통해 제공되는 경우 호스팅 사업자가 접속 로그(IP 주소, 접속 시각 등)를 자체 정책에 따라 처리할 수 있습니다.</p>
+        <p><b>이용자의 권리</b> 개인정보 처리에 관한 문의는 위 연락처로 할 수 있으며, 운영자는 관련 법령에 따라 성실히 답변합니다.</p>
+        <p class="legal-date">공고일: 2027년 1월 1일 · 시행일: 2027년 1월 1일</p>
+      </div>
+    </details>
+    <details id="disclaimer">
+      <summary>면책고지</summary>
+      <div class="legal-body">
+        <p>본 계산기는 2027년 1월 1일 시행 기준의 공식 고시·법령을 참고해 만든 <b>무료 추정 도구</b>이며, 법률·세무·노무 자문이 아닙니다. 계산 결과는 실제 지급액과 차이가 있을 수 있으므로, 퇴직금·실업급여·연차수당·최저임금 분쟁 등 중요한 결정은 고용노동부(고용24), 관할 고용센터, 공인노무사 등 전문가의 확인을 받으시기 바랍니다.</p>
+        <p>실업급여 계산은 퇴직 전 3개월 평균 월급을 30일로 나눈 추정치를 사용하며, 실제 평균임금은 3개월 임금총액을 그 기간의 총일수로 나눈 금액입니다. 퇴직금 계산의 통상임금 하한 비교는 입력값을 바탕으로 한 추정입니다. 연차수당 계산은 입사일 기준이며 회계연도 기준 등 회사 취업규칙에 따라 달라질 수 있습니다. 이 서비스는 고용노동부 등 공공기관의 공식 앱·사이트가 아닙니다.</p>
+        <p class="legal-date">기준일: 2027년 1월 1일</p>
+      </div>
+    </details>
+    <details id="about">
+      <summary>운영자 소개 · 문의</summary>
+      <div class="legal-body">
+        <p>본 서비스는 인사·노무·총무 실무를 4년 7개월간 담당했던 운영자가 2027년 기준 노동·급여 제도를 직장인이 바로 확인할 수 있도록 정리한 무료 계산기입니다. 기준값은 고용노동부 고시와 법령 원문을 확인해 반영하며, 변경이 있으면 최종 검수일(2027년 1월 1일)을 갱신합니다.</p>
+        <p>계산 오류·법령 개정 제보는 <a href="https://github.com/ehd5879-cloud/hr-calc-2027/issues" target="_blank" rel="noopener">GitHub 이슈 창구</a>로 보내주세요. 접수된 오류는 확인 후 계산 로직과 각주에 반영합니다.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- ===================== 푸터 ===================== -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-rates">
+      <h2>2027년 4대보험 요율 (참고)</h2>
+      <table class="rate-table">
+        <caption class="sr-only">2027년 4대보험 요율표</caption>
+        <thead>
+          <tr><th scope="col">보험</th><th scope="col">총 요율</th><th scope="col">근로자</th><th scope="col">사업주</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>국민연금</td><td>10.0%</td><td>5.0%</td><td>5.0%</td></tr>
+          <tr><td>건강보험</td><td>7.19%</td><td>3.595%</td><td>3.595%</td></tr>
+          <tr><td>장기요양</td><td>0.9994%<small>(건강보험료의 13.90%)</small></td><td>50%</td><td>50%</td></tr>
+          <tr><td>고용보험(실업급여)</td><td>2.0%</td><td>1.0%</td><td>1.0%</td></tr>
+          <tr><td>고용보험(고용안정·직업능력)</td><td><span class="nw">0.25~0.85%</span></td><td>—</td><td><span class="nw">0.25~0.85%</span></td></tr>
+          <tr><td>산재보험</td><td>업종별(평균 1.47%)</td><td>—</td><td>전액</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-source">국민연금법 부칙(2027년 각 5.0%, 2033년 13%까지 단계 인상) · 건강보험료율 2027년 동결(7.19%) · 장기요양보험법 시행령 제4조(대통령령 제37003호, 2026. 12. 29. 공포, 소득 대비 0.9994% = 건강보험료의 13.90%, 노사 각 50% 부담) · 고용산재보험료징수법 시행령 제12조(대통령령 제37053호, 2026. 12. 31. 공포·2027. 1. 1. 시행, 실업급여 2.0%) · 산재보험료율은 업종별 고시. 고용보험 실업급여 요율은 가입기간(120개월 이상 여부)과 무관하게 노사 각 1.0%입니다.</p>
+    </div>
+
+    <div class="foot-sources">
+      <h2>2027년 기준값 출처 및 법적 근거</h2>
+      <ul>
+        <li><b>최저임금</b> 고용노동부 고시 제2026-60호(2026. 8. 5.) — 시간급 10,700원, 월 환산 2,236,300원(주 40시간·주휴 8시간 포함 209시간 기준), 2027. 1. 1.~12. 31. 적용</li>
+        <li><b>구직급여 상·하한</b> 2027. 1. 1. 이후 이직자 — 하한 68,480원(최저임금 × 80% × 8시간), 상한 70,568원(고용보험법 시행령 제68조, 대통령령 제37052호, 2026. 12. 31. 공포·2027. 1. 1. 시행: 최저임금 × 8시간 × 1.374 × 60% = 117,614.4원 × 60% = 70,568.64원, 원 미만 절사). 보도자료의 ‘하한액 103%’ 단순 계산값 70,534원과는 34원 차이가 있습니다. <b>2026. 12. 31. 이전 이직자는 종전 상한 68,100원·하한 66,048원</b>(기초일액 상한 113,500원)이 적용됩니다.</li>
+        <li><b>소정급여일수</b> 고용보험법 제50조 및 별표 1(가입기간·연령별 120~270일, 50세 미만 120~240일)</li>
+        <li><b>실업급여 법적 근거</b> 고용보험법 제40조(수급요건), 제45조(구직급여일액), 제46조(기초일액), 제50조(소정급여일수), 제58조(자발적 이직 예외)</li>
+        <li><b>연차수당</b> 근로기준법 제60조(연차 유급휴가), 제61조(연차 유급휴가의 사용 촉진) — 1년 미만 월 1일(최대 11일), 1년 이상 15일, 3년 이상 2년마다 1일 가산(최대 25일)</li>
+        <li><b>퇴직금</b> 근로자퇴직급여 보장법 제4조·제8조·제9조(1년 이상·주 15시간 이상, 퇴직일부터 14일 이내 지급), 근로기준법 제2조(평균임금·통상임금)</li>
+        <li><b>통상임금</b> 근로기준법 시행령 제6조, <b>대법원 2024. 12. 19. 선고 전원합의체 판결(고정성 요건 폐지)</b> — 정기성·일률성·소정근로 대가성 기준. 주휴수당은 근로기준법 제55조·제18조 제3항(4주 평균 15시간 미만 제외)</li>
+        <li><b>기준 시점</b> 2027년 1월 1일 확인. 이후 법령·고시가 바뀌면 실제 금액과 달라질 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="foot-bottom">
+      <nav class="foot-links" aria-label="약관 링크">
+        <a href="#about">소개·문의</a>
+        <a href="#terms">이용약관</a>
+        <a href="#privacy">개인정보처리방침</a>
+        <a href="#disclaimer">면책고지</a>
+      </nav>
+      <p class="foot-copy">© 2027 올인원 노무·급여 계산기 2027 · 본 계산기는 참고용 추정 도구이며 법률 자문이 아닙니다.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

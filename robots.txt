@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ehd5879-cloud.github.io/hr-calc-2027/sitemap.xml
