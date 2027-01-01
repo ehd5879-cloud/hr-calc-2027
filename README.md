@@ -46,7 +46,13 @@ python3 -m http.server 8080
 | `robots.txt` `Sitemap:` | `https://ehd5879-cloud.github.io/hr-calc-2027/sitemap.xml` |
 | `sitemap.xml` `<loc>` | `https://ehd5879-cloud.github.io/hr-calc-2027/` |
 | `index.html` 「운영자 소개 · 문의」 | GitHub Issues 링크 (`https://github.com/ehd5879-cloud/hr-calc-2027/issues`) |
-| 각 광고 슬롯 주석의 `ca-pub-XXXXXXXXXXXXXXXX`, `data-ad-slot="0000000000"` | 플레이스홀더 (AdSense 승인 후 발급값으로 교체) |
+| 각 광고 슬롯 주석의 `ca-pub-3933000758047120`, `data-ad-slot="0000000000"` | 게시자 ID 삽입 완료(2027-01-01) · `data-ad-slot`은 승인 후 발급값으로 교체 |
+
+### AdSense 게시자 스크립트 삽입 (2027-01-01)
+- 공식 게시자 ID `ca-pub-3933000758047120` 로더 스크립트를 **전 18개 HTML의 `</head>` 앞**에 삽입(소유권 확인용). 로더 스크립트는 페이지당 1개만 둡니다.
+- **승인 전이므로** 본문 `.ad-slot` 자리표시와 주석 속 `ins.adsbygoogle`·`push`는 계속 비활성(주석 유지)입니다.
+- `ads.txt` 추가: `google.com, pub-3933000758047120, DIRECT, f08c47fec0942fa0`.
+- `promo_assets/og_hrcalc_2027_1200x630.png` 추가 + `index.html`에 `og:image`·`twitter:image`(summary_large_image) 연결.
 
 ### AdSense 승인 후 “1줄 교체” 위치 (플레이스홀더 9개)
 - **상단 ① `.ad-top`** (1개, 전역) : 반응형 / 320×100 · `min-height:100px`
