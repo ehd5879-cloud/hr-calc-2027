@@ -73,6 +73,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ehd5879-cloud.github.io/hr-calc-2027/salary-net-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ehd5879-cloud.github.io/hr-calc-2027/parental-leave-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ehd5879-cloud.github.io/hr-calc-2027/severance-tax-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ehd5879-cloud.github.io/hr-calc-2027/about.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>

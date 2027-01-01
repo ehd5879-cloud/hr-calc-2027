@@ -176,10 +176,15 @@
       <li><span>구직급여 1일 하한</span><b>68,480원</b></li>
       <li><span>구직급여 1일 상한</span><b>70,568원</b></li>
     </ul>
-    <nav class="hero-nav" aria-label="사이트 바로가기">
+    <nav class="hero-nav" aria-label="계산기 허브">
+      <a href="#unemployment">실업급여</a>
+      <a href="#leave">연차수당</a>
+      <a href="#severance">퇴직금</a>
+      <a href="#ordinary">통상·주휴</a>
+      <a href="salary-net-2027.html">실수령액</a>
+      <a href="parental-leave-2027.html">육아휴직 급여</a>
+      <a href="severance-tax-2027.html">퇴직소득세</a>
       <a href="guides/">실무 가이드 10편</a>
-      <a href="guides/unemployment-2027-guide.html">2027 실업급여 가이드</a>
-      <a href="guides/2027-minimum-wage.html">2027 최저임금 가이드</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a class="is-alljob" href="https://all-job-kr.vercel.app/" target="_blank" rel="noopener">채용공고 한 번에 보기 — 올잡 ↗</a>
     </nav>
@@ -634,6 +639,54 @@
   </section>
 
   <!-- ============================================================ -->
+  <!-- 계산기 허브 (7종: 기존 4 + 신규 3) — 내부 순환 링크              -->
+  <!-- ============================================================ -->
+  <section class="card calc-hub-card" id="calc-hub" aria-labelledby="calc-hub-title">
+    <div class="guide-hub-head">
+      <h2 class="guide-hub-title" id="calc-hub-title">계산기 허브 — 2027 노무·급여 계산기 7종</h2>
+      <a class="guide-hub-more" href="#top">맨 위로 ↑</a>
+    </div>
+    <p class="guide-hub-desc">위 탭의 4종 계산기(실업급여·연차수당·퇴직금·통상임금·주휴수당)에 이어, 2027년 새로 추가한 실수령액·육아휴직 급여·퇴직소득세 계산기입니다. 모두 회원가입 없이 무료입니다.</p>
+    <div class="guide-grid guide-grid-3">
+      <a class="guide-card" href="#unemployment">
+        <span class="guide-card-cat">실업급여</span>
+        <span class="guide-card-title">실업급여(구직급여) 계산기</span>
+        <span class="guide-card-desc">2027년 1일 하한 68,480원·상한 70,568원 자동 적용. 이직일 기준 분기.</span>
+      </a>
+      <a class="guide-card" href="#leave">
+        <span class="guide-card-cat">연차수당</span>
+        <span class="guide-card-title">연차수당 계산기</span>
+        <span class="guide-card-desc">1년 미만 월차 최대 11일, 1년 이상 15~25일 자동 산출.</span>
+      </a>
+      <a class="guide-card" href="#severance">
+        <span class="guide-card-cat">퇴직금</span>
+        <span class="guide-card-title">퇴직금 계산기</span>
+        <span class="guide-card-desc">최근 3개월 평균임금, 상여·연차수당 3/12 가산, 통상임금 하한 비교.</span>
+      </a>
+      <a class="guide-card" href="#ordinary">
+        <span class="guide-card-cat">통상·주휴</span>
+        <span class="guide-card-title">통상임금·주휴수당 계산기</span>
+        <span class="guide-card-desc">월급제·시급제 통상시급과 주휴수당, 최저임금 10,700원 미달 경고.</span>
+      </a>
+      <a class="guide-card" href="salary-net-2027.html">
+        <span class="guide-card-cat">실수령액</span>
+        <span class="guide-card-title">2027 연봉·월급 실수령액 계산기</span>
+        <span class="guide-card-desc">4대보험 10.0947%와 근로소득세·지방소득세를 공제한 월 실수령액과 비교 바.</span>
+      </a>
+      <a class="guide-card" href="parental-leave-2027.html">
+        <span class="guide-card-cat">육아휴직</span>
+        <span class="guide-card-title">2027 육아휴직 급여 계산기</span>
+        <span class="guide-card-desc">월 상한 250만·200만·160만원, 하한 70만원, 6+6 부모육아휴직제 월별 표.</span>
+      </a>
+      <a class="guide-card" href="severance-tax-2027.html">
+        <span class="guide-card-cat">퇴직소득세</span>
+        <span class="guide-card-title">2027 퇴직소득세·실수령액 계산기</span>
+        <span class="guide-card-desc">근속연수공제·환산급여공제·기본세율로 퇴직소득세와 세후 실수령액·실효세율.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
   <!-- 실무 가이드 허브 (칼럼 10편) + 올잡 채용공고 연결                 -->
   <!-- ============================================================ -->
   <section class="card guide-hub" id="guides" aria-labelledby="guide-hub-title">
@@ -768,6 +821,9 @@
 
     <div class="foot-bottom">
       <nav class="foot-links" aria-label="사이트 링크">
+        <a href="salary-net-2027.html">실수령액 계산기</a>
+        <a href="parental-leave-2027.html">육아휴직 급여</a>
+        <a href="severance-tax-2027.html">퇴직소득세</a>
         <a href="guides/">실무 가이드</a>
         <a href="faq.html">자주 묻는 질문</a>
         <a href="about.html">소개</a>

@@ -496,3 +496,96 @@ details > p b, .legal-body b{color:var(--slate-800);font-weight:700}
   .guide-hero{background:#fff;color:#000}
   .crumb,.crumb a{color:#333}
 }
+
+/* =========================================================
+   3단계 신규 계산기 (2027-01-01 확장)
+   실수령액(salary-net-2027) · 육아휴직 급여(parental-leave-2027) · 퇴직소득세(severance-tax-2027)
+   ========================================================= */
+.hero-nav a.is-current{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.hero-nav a.is-current:hover{background:#EFF6FF}
+
+/* 실수령액 비교 바 (결과 카드 내부 · 다크 배경) */
+.compare-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:15px;font-size:11.5px;color:rgba(203,213,225,.82)}
+.compare-head b{font-size:12px;color:#fff;font-weight:700}
+.compare-track{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:6px;background:rgba(255,255,255,.12)}
+.compare-track span{display:block;height:100%}
+.compare-track .seg-net{background:#34D399}
+.compare-track .seg-ins{background:#FBBF24}
+.compare-track .seg-tax{background:#F87171}
+.compare-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:rgba(203,213,225,.88)}
+.compare-legend li{display:inline-flex;align-items:center;gap:5px}
+.compare-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.compare-legend .lg-net{background:#34D399}
+.compare-legend .lg-ins{background:#FBBF24}
+.compare-legend .lg-tax{background:#F87171}
+.compare-legend b{color:#fff;font-weight:700}
+
+/* 신규 계산기 데이터 카드 · 월별/공제 표 */
+.data-card{padding:18px 20px 20px;margin-top:14px}
+.data-card .card-desc{margin-top:4px}
+.data-card .article-table-wrap{margin-top:12px}
+.article-table td:last-child,.article-table th:last-child{text-align:right;white-space:nowrap}
+.article-table tr.is-highlight td{background:#EFF6FF}
+.article-table tr.is-total td{background:#F8FAFC;font-weight:700;border-top:1px solid var(--line)}
+.article-table td b{font-variant-numeric:tabular-nums}
+
+/* 신규 계산기 안내(가이드) 허브 */
+.calc-hub-card{margin-top:16px;padding:18px 20px 20px}
+.calc-hub-card .guide-card.is-current{border-color:var(--blue);background:var(--blue-50)}
+
+/* 계산기 하단 법적 각주 */
+.calc-footnote{margin-top:14px;font-size:11.5px;line-height:1.68;color:var(--slate-500)}
+
+@media (max-width:640px){
+  .data-card{padding:16px 15px 16px}
+  .compare-legend{font-size:10.5px;gap:4px 10px}
+}
+@media print{
+  .compare-track,.compare-legend{display:none !important}
+}
+
+/* ---------- 신규 3종: 3초 요약 · 프리셋 칩 · 결과 기준 안내 · 다음 계산기 ---------- */
+.quick-summary{
+  margin:12px 0 0;padding:11px 14px;border-radius:12px;
+  background:#F1F6FF;border:1px solid #BFDBFE;color:#1E3A8A;
+  font-size:12px;line-height:1.62;
+}
+.quick-summary b{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:1px}
+.quick-summary ul{margin-top:4px;display:grid;gap:2px}
+.quick-summary li{position:relative;padding-left:10px}
+.quick-summary li::before{content:"";position:absolute;left:1px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.quick-summary li b{background:none;color:#1E3A8A;padding:0;margin:0;font-size:inherit;font-weight:700}
+.preset-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.preset-label{font-size:11px;font-weight:700;color:var(--slate-500);margin-right:2px}
+.preset-chip{
+  appearance:none;border:1px solid var(--line);background:#F8FAFC;color:var(--slate-700);
+  font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;min-height:30px;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.preset-chip:hover{border-color:#BFDBFE;background:var(--blue-50);color:var(--blue-600)}
+.preset-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.result-basis{margin-top:8px;font-size:10.8px;line-height:1.5;color:rgba(191,219,254,.85)}
+.next-calcs{margin-top:24px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.next-calcs-title{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-bottom:8px}
+.next-calcs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.next-calcs-grid a{
+  display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 6px;text-align:center;
+  font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;
+  background:#F8FAFC;border:1px solid var(--line);border-radius:10px;line-height:1.35;
+}
+.next-calcs-grid a:hover{border-color:#BFDBFE;background:var(--blue-50);color:var(--blue-600)}
+.next-calcs-grid a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* 버튼·결과 영역과 광고 슬롯 이격 가드 (오클릭 방지) */
+.calc-grid{margin-bottom:4px}
+.calc-grid + .next-calcs + .ad-slot.ad-mid{margin-top:28px}
+.next-calcs + .ad-slot.ad-mid{margin-top:28px}
+.result-card .actions{margin-bottom:4px}
+@media (max-width:640px){
+  .quick-summary{font-size:11.5px;padding:10px 12px}
+  .next-calcs{padding:12px 12px}
+  .next-calcs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .preset-chip{font-size:11px;padding:5px 9px}
+}
+@media print{
+  .quick-summary,.preset-row,.next-calcs{display:none !important}
+}

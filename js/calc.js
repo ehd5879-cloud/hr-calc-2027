@@ -57,6 +57,76 @@
       employmentStabilityEmployerMin: 0.0025, // 사업주만, 규모별 0.25~0.85%
       employmentStabilityEmployerMax: 0.0085,
       industrialAccidentAvg: 0.0147     // 사업주 전액, 업종별(2027년 평균 1.47%)
+    },
+
+    /* ---------- 2027-01-01 확장: 실수령액·육아휴직·퇴직소득세 (FACTCHECK.md 7~10항) ---------- */
+    // ⑤ 연봉·월급 실수령액 — 2027년 4대보험 근로자 부담률 + 근로소득세 간이세액표 근사
+    salaryNet: {
+      nonTaxableMealLimit: 200000,        // 비과세 식대 월 20만원 한도 (소득세법 시행령 제17조의2)
+      pensionEmployee: 0.05,              // 국민연금 근로자 5.0% (총 10.0%, 국민연금법 부칙)
+      healthEmployee: 0.03595,            // 건강보험 근로자 3.595% (7.19% 동결)
+      longTermCareOfHealth: 0.1390,       // 장기요양 = 근로자 건강보험료의 13.90% (= 소득의 0.4997%)
+      employmentEmployee: 0.01,           // 고용보험(실업급여) 근로자 1.0% (총 2.0%)
+      pensionIncomeCeiling: 6590000,      // 국민연금 기준소득월액 상한 (2026. 7.~2027. 6. 고시)
+      pensionIncomeFloor: 410000,         // 국민연금 기준소득월액 하한 (2026. 7.~2027. 6. 고시)
+      basicDeductionPerPerson: 1500000,   // 기본공제 1명당 150만원 (소득세법 제50조)
+      workingIncomeDeductionCap: 20000000,// 근로소득공제 한도 2,000만원 (제47조)
+      localIncomeTaxRate: 0.10,           // 개인지방소득세 = 소득세의 10%
+      // 근로소득세액공제 한도 (소득세법 제59조 제2항)
+      creditLimit: { upTo33m: 740000, base66m: 660000, base50m: 500000, base20m: 200000 },
+      // 간이세액표(소득세법 시행령 별표 2, 2026. 2. 27. 개정)의 ‘특별소득공제·특별세액공제 일부’를
+      // 단순화한 근사 상수 — 표본 48셀 대조 평균오차 약 4.6%
+      simplifiedDeduction: {
+        base: 3000000,                    // 가족 1·2명: 연 300만원
+        family3GrossRate: 0.06,           // 가족 3명 이상: 300만원 + 연간 총급여 × 6%
+        extraFamilyLowIncome: 600000,     // 총급여 4,500만원 이하에서 가족 3명 초과 1명당 추가
+        lowIncomeLine: 45000000
+      }
+    },
+    // 종합소득 기본세율 8구간 (소득세법 제55조 제1항) — 근로소득세·퇴직소득세 환산산출세액 공용
+    incomeTaxBrackets: [
+      { limit: 14000000, rate: 0.06, deduction: 0 },
+      { limit: 50000000, rate: 0.15, deduction: 1260000 },
+      { limit: 88000000, rate: 0.24, deduction: 5760000 },
+      { limit: 150000000, rate: 0.35, deduction: 15440000 },
+      { limit: 300000000, rate: 0.38, deduction: 19940000 },
+      { limit: 500000000, rate: 0.40, deduction: 25940000 },
+      { limit: 1000000000, rate: 0.42, deduction: 35940000 },
+      { limit: 1000000000000000, rate: 0.45, deduction: 65940000 }
+    ],
+    // ⑥ 육아휴직 급여 — 고용보험법 시행령 제95조·제95조의3 (2027. 1. 1. 시행, 2025년 개편 유지)
+    parentalLeave: {
+      floorMonthly: 700000,               // 월 하한 70만원 (전 구간)
+      normal: {
+        first3: { rate: 1.0, cap: 2500000 },  // 1~3개월: 통상임금 100%, 월 상한 250만원
+        next3: { rate: 1.0, cap: 2000000 },   // 4~6개월: 통상임금 100%, 월 상한 200만원
+        rest: { rate: 0.8, cap: 1600000 }     // 7개월~: 통상임금 80%, 월 상한 160만원
+      },
+      // 6+6 부모육아휴직제: 부모 각각 첫 6개월 월별 상한
+      sixPlusCaps: [2500000, 2500000, 3000000, 3500000, 4000000, 4500000],
+      maxMonths: 18,                      // 부모 각 3개월 이상 사용·한부모·장애아동은 최대 1년 6개월
+      defaultMonths: 12,
+      retroactivePayAbolished: true       // 사후지급금(25%) 2025. 1. 1. 폐지 → 휴직 중 전액 지급
+    },
+    // ⑦ 퇴직소득세 — 소득세법 제48조·제55조 제2항, 지방세법 제92조 (2027년 귀속 변경 없음)
+    severanceTax: {
+      localIncomeTaxRate: 0.10,
+      // 근속연수공제 (2023. 1. 1. 이후 퇴직분, 제48조 제1항 제1호)
+      serviceTiers: [
+        { upToYears: 5, base: 0, perYear: 1000000, fromYears: 0 },
+        { upToYears: 10, base: 5000000, perYear: 2000000, fromYears: 5 },
+        { upToYears: 20, base: 15000000, perYear: 2500000, fromYears: 10 },
+        { upToYears: 1000000, base: 40000000, perYear: 3000000, fromYears: 20 }
+      ],
+      // 환산급여공제 (제48조 제1항 제2호)
+      convertedTiers: [
+        { upTo: 8000000, base: 0, rate: 1.0, from: 0 },
+        { upTo: 70000000, base: 8000000, rate: 0.6, from: 8000000 },
+        { upTo: 100000000, base: 45200000, rate: 0.55, from: 70000000 },
+        { upTo: 300000000, base: 61700000, rate: 0.45, from: 100000000 },
+        { upTo: 1000000000000000, base: 151700000, rate: 0.35, from: 300000000 }
+      ],
+      roundingUnit: 10
     }
   };
 
@@ -336,6 +406,243 @@
     };
   }
 
+  /* ================================================================
+     5. 2027 연봉·월급 실수령액 (4대보험 + 근로소득세 근사)
+     ================================================================ */
+  function floor10(n) { return Math.floor((Number(n) || 0) / 10) * 10; }
+
+  // 종합소득 기본세율 (소득세법 제55조 제1항) — 누진공제 방식
+  function basicRateTax(taxBase) {
+    const t = Math.max(0, Number(taxBase) || 0);
+    if (t <= 0) return 0;
+    const brackets = CONST.incomeTaxBrackets;
+    let b = brackets[brackets.length - 1];
+    for (let i = 0; i < brackets.length; i++) {
+      if (t <= brackets[i].limit) { b = brackets[i]; break; }
+    }
+    return Math.max(0, t * b.rate - b.deduction);
+  }
+
+  // 근로소득공제 (소득세법 제47조)
+  function workingIncomeDeduction(grossAnnual) {
+    const g = Math.max(0, Number(grossAnnual) || 0);
+    let d;
+    if (g <= 5000000) d = g * 0.7;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    return Math.max(0, Math.min(d, CONST.salaryNet.workingIncomeDeductionCap, g));
+  }
+
+  // 근로소득세액공제 한도 (소득세법 제59조 제2항)
+  function earnedTaxCreditLimit(g) {
+    if (g <= 33000000) return 740000;
+    if (g <= 70000000) return Math.max(660000, 740000 - (g - 33000000) * 0.008);
+    if (g <= 120000000) return Math.max(500000, 660000 - (g - 70000000) * 0.5);
+    return Math.max(200000, 500000 - (g - 120000000) * 0.5);
+  }
+
+  function calcSalaryNet(inp) {
+    inp = inp || {};
+    const cfg = CONST.salaryNet;
+    const mode = inp.mode === 'annual' ? 'annual' : 'monthly';
+    const amount = Math.max(0, Number(inp.amount) || 0);
+    const grossMonthly = mode === 'annual' ? Math.round(amount / 12) : Math.round(amount);
+    if (grossMonthly <= 0) return { error: 'NO_AMOUNT' };
+
+    const dependents = Math.min(10, Math.max(1, Math.floor(Number(inp.dependents) || 1)));
+    const mealInput = Math.max(0, Number(inp.nonTaxableMeal) || 0);
+    const meal = Math.min(mealInput, cfg.nonTaxableMealLimit, grossMonthly);
+    const taxableMonthly = Math.max(0, grossMonthly - meal);
+    const g = taxableMonthly * 12;
+
+    if (taxableMonthly <= 0) {
+      return {
+        mode: mode, amount: amount, grossMonthly: grossMonthly, annualGross: grossMonthly * 12,
+        mealInput: mealInput, nonTaxableMeal: meal, mealCapped: mealInput > cfg.nonTaxableMealLimit,
+        taxableMonthly: 0, taxableAnnual: 0, dependents: dependents,
+        pensionBase: 0, pension: 0, health: 0, longTermCare: 0, employment: 0, insuranceTotal: 0,
+        workingDeduction: 0, basicDeduction: 0, pensionDeduction: 0, simplifiedDeduction: 0, taxBase: 0,
+        computedTax: 0, taxCredit: 0, annualIncomeTax: 0, incomeTax: 0, localIncomeTax: 0, taxTotal: 0,
+        totalDeduction: 0, netMonthly: grossMonthly, netAnnual: grossMonthly * 12,
+        deductionRate: 0, netRatio: 1
+      };
+    }
+
+    // 국민연금: 기준소득월액 상한(659만원) 적용, 10원 미만 절사
+    const pensionBase = Math.min(Math.max(taxableMonthly, 0), cfg.pensionIncomeCeiling);
+    const pension = floor10(pensionBase * cfg.pensionEmployee);
+    const health = floor10(taxableMonthly * cfg.healthEmployee);
+    const longTermCare = floor10(health * cfg.longTermCareOfHealth);
+    const employment = floor10(taxableMonthly * cfg.employmentEmployee);
+    const insuranceTotal = pension + health + longTermCare + employment;
+
+    // 근로소득세 (간이세액표 산식 단순화 근사)
+    const workingDeduction = workingIncomeDeduction(g);
+    const basicDeduction = cfg.basicDeductionPerPerson * dependents;
+    const pensionDeduction = pension * 12;
+    let simplified = cfg.simplifiedDeduction.base;
+    if (dependents >= 3) {
+      simplified += g * cfg.simplifiedDeduction.family3GrossRate;
+      if (g <= cfg.simplifiedDeduction.lowIncomeLine) {
+        simplified += (dependents - 3) * cfg.simplifiedDeduction.extraFamilyLowIncome;
+      }
+    }
+    const taxBase = Math.max(0, g - workingDeduction - basicDeduction - pensionDeduction - simplified);
+    const computedTax = basicRateTax(taxBase);
+    const creditRaw = computedTax <= 0 ? 0 : (computedTax <= 1300000 ? computedTax * 0.55 : 715000 + (computedTax - 1300000) * 0.3);
+    const taxCredit = Math.min(creditRaw, earnedTaxCreditLimit(g));
+    const annualIncomeTax = Math.max(0, computedTax - taxCredit);
+    const incomeTax = floor10(annualIncomeTax / 12);
+    const localIncomeTax = floor10(incomeTax * cfg.localIncomeTaxRate);
+    const taxTotal = incomeTax + localIncomeTax;
+    const totalDeduction = insuranceTotal + taxTotal;
+    const netMonthly = grossMonthly - totalDeduction;
+
+    return {
+      mode: mode, amount: amount,
+      grossMonthly: grossMonthly, annualGross: grossMonthly * 12,
+      mealInput: mealInput, nonTaxableMeal: meal, mealCapped: mealInput > cfg.nonTaxableMealLimit,
+      taxableMonthly: taxableMonthly, taxableAnnual: g, dependents: dependents,
+      pensionBase: pensionBase, pension: pension, health: health, longTermCare: longTermCare,
+      employment: employment, insuranceTotal: insuranceTotal,
+      workingDeduction: Math.round(workingDeduction), basicDeduction: basicDeduction,
+      pensionDeduction: pensionDeduction, simplifiedDeduction: Math.round(simplified), taxBase: Math.round(taxBase),
+      computedTax: Math.round(computedTax), taxCredit: Math.round(taxCredit), annualIncomeTax: Math.round(annualIncomeTax),
+      incomeTax: incomeTax, localIncomeTax: localIncomeTax, taxTotal: taxTotal,
+      totalDeduction: totalDeduction, netMonthly: netMonthly, netAnnual: netMonthly * 12,
+      deductionRate: grossMonthly > 0 ? totalDeduction / grossMonthly : 0,
+      netRatio: grossMonthly > 0 ? netMonthly / grossMonthly : 0
+    };
+  }
+
+  /* ================================================================
+     6. 2027 육아휴직 급여 (고용보험법 시행령 제95조·제95조의3)
+     ================================================================ */
+  function parentalLeaveMonth(wage, month, mode) {
+    const cfg = CONST.parentalLeave;
+    let rate, cap, label;
+    if (mode === 'sixplus' && month <= 6) {
+      rate = 1.0; cap = cfg.sixPlusCaps[month - 1]; label = '6+6 특례';
+    } else if (month <= 3) {
+      rate = cfg.normal.first3.rate; cap = cfg.normal.first3.cap; label = '1~3개월';
+    } else if (month <= 6) {
+      rate = cfg.normal.next3.rate; cap = cfg.normal.next3.cap; label = '4~6개월';
+    } else {
+      rate = cfg.normal.rest.rate; cap = cfg.normal.rest.cap; label = '7개월~';
+    }
+    const raw = Math.round(wage * rate);
+    let paid = Math.min(raw, cap);
+    if (paid < cfg.floorMonthly) paid = cfg.floorMonthly;
+    return { month: month, rate: rate, cap: cap, raw: raw, paid: paid, label: label, isSixPlus: mode === 'sixplus' && month <= 6 };
+  }
+
+  function calcParentalLeave(inp) {
+    inp = inp || {};
+    const cfg = CONST.parentalLeave;
+    const wage = Math.max(0, Number(inp.monthlyWage) || 0);
+    const months = Math.min(cfg.maxMonths, Math.max(1, Math.floor(Number(inp.months) || cfg.defaultMonths)));
+    const mode = inp.mode === 'sixplus' ? 'sixplus' : 'normal';
+    const schedule = [];
+    let total = 0;
+    if (wage > 0) {
+      for (let m = 1; m <= months; m++) {
+        const row = parentalLeaveMonth(wage, m, mode);
+        schedule.push(row);
+        total += row.paid;
+      }
+    }
+    const firstMonth = schedule.length ? schedule[0].paid : 0;
+    const lastMonth = schedule.length ? schedule[schedule.length - 1].paid : 0;
+    return {
+      mode: mode, monthlyWage: wage, months: months, schedule: schedule,
+      total: total, monthlyAverage: schedule.length ? Math.round(total / schedule.length) : 0,
+      firstMonth: firstMonth, lastMonth: lastMonth,
+      eligible: wage > 0, sixPlusApplied: mode === 'sixplus',
+      floorApplied: schedule.some(function (r) { return r.raw < cfg.floorMonthly; }),
+      capApplied: schedule.some(function (r) { return r.raw > r.cap; })
+    };
+  }
+
+  /* ================================================================
+     7. 2027 퇴직소득세·실수령액 (소득세법 제48조·제55조 제2항)
+     ================================================================ */
+  // 근속연수: 입사일~퇴직일, 1년 미만 기간이 있으면 1년으로 봄 (제48조 제1항)
+  function serviceYearsFromDates(hireDate, retireDate) {
+    const hire = parseYMD(hireDate);
+    const retire = parseYMD(retireDate);
+    if (!hire || !retire) return null;
+    const days = dayDiff(hire, retire);
+    if (days <= 0) return { error: 'RETIRE_BEFORE_HIRE' };
+    let months = (retire.y - hire.y) * 12 + (retire.m - hire.m);
+    if (retire.d < hire.d) months -= 1;
+    if (months < 0) months = 0;
+    let years = Math.ceil(months / 12);
+    if (years < 1) years = 1;
+    return { years: years, months: months, days: days };
+  }
+
+  function calcSeveranceTax(inp) {
+    inp = inp || {};
+    const cfg = CONST.severanceTax;
+    const pay = Math.max(0, Number(inp.severancePay) || 0);
+    let years, yearSource;
+    const hasDates = inp.hireDate && inp.retireDate;
+    if (hasDates) {
+      const r = serviceYearsFromDates(inp.hireDate, inp.retireDate);
+      if (!r) return { error: 'INVALID_DATE' };
+      if (r.error) return r;
+      years = r.years; yearSource = 'dates';
+    } else if (inp.years !== undefined && inp.years !== null && inp.years !== '' && isFinite(Number(inp.years)) && Number(inp.years) > 0) {
+      years = Math.max(1, Number(inp.years)); yearSource = 'years';
+    } else {
+      return { error: 'NO_YEARS' };
+    }
+    if (pay <= 0) return { error: 'NO_PAY' };
+
+    // ① 근속연수공제 (퇴직소득금액에 미달하면 그 금액, 제48조 제2항)
+    let serviceDeduction = 0;
+    for (let i = 0; i < cfg.serviceTiers.length; i++) {
+      const t = cfg.serviceTiers[i];
+      if (years <= t.upToYears) { serviceDeduction = t.base + t.perYear * (years - t.fromYears); break; }
+    }
+    serviceDeduction = Math.max(0, Math.min(serviceDeduction, pay));
+    const afterService = Math.max(0, pay - serviceDeduction);
+
+    // ② 환산급여 = (퇴직소득금액 - 근속연수공제) ÷ 근속연수 × 12
+    const convertedSalary = afterService / years * 12;
+
+    // ③ 환산급여공제
+    let convertedDeduction = 0;
+    for (let i = 0; i < cfg.convertedTiers.length; i++) {
+      const t = cfg.convertedTiers[i];
+      if (convertedSalary <= t.upTo) { convertedDeduction = t.base + (convertedSalary - t.from) * t.rate; break; }
+    }
+    convertedDeduction = Math.max(0, Math.min(convertedDeduction, convertedSalary));
+
+    // ④ 과세표준 → ⑤ 환산산출세액(기본세율) → ⑥ ÷12 × 근속연수
+    const taxBase = Math.max(0, convertedSalary - convertedDeduction);
+    const convertedTax = basicRateTax(taxBase);
+    const incomeTax = Math.round(convertedTax / 12 * years);
+    const localIncomeTax = Math.round(incomeTax * cfg.localIncomeTaxRate);
+    const totalTax = incomeTax + localIncomeTax;
+    const netPay = pay - totalTax;
+
+    return {
+      severancePay: pay, years: years, yearSource: yearSource,
+      serviceDeduction: Math.round(serviceDeduction),
+      afterServiceDeduction: Math.round(afterService),
+      convertedSalary: Math.round(convertedSalary),
+      convertedDeduction: Math.round(convertedDeduction),
+      taxBase: Math.round(taxBase),
+      convertedTax: Math.round(convertedTax),
+      incomeTax: incomeTax, localIncomeTax: localIncomeTax, totalTax: totalTax,
+      netPay: netPay, effectiveRate: pay > 0 ? totalTax / pay : 0,
+      withinDeduction: afterService <= 0
+    };
+  }
+
   /* ---------- 숫자 서식 ---------- */
   function formatInt(n) {
     const num = Math.round(Number(n) || 0);
@@ -361,6 +668,12 @@
     calcAnnualLeave: calcAnnualLeave,
     calcSeverance: calcSeverance,
     calcOrdinaryWage: calcOrdinaryWage,
+    calcSalaryNet: calcSalaryNet,
+    calcParentalLeave: calcParentalLeave,
+    calcSeveranceTax: calcSeveranceTax,
+    serviceYearsFromDates: serviceYearsFromDates,
+    basicRateTax: basicRateTax,
+    workingIncomeDeduction: workingIncomeDeduction,
     formatInt: formatInt,
     formatWon: formatWon,
     formatWon2: formatWon2
