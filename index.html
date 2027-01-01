@@ -168,6 +168,13 @@
       <li><span>구직급여 1일 하한</span><b>68,480원</b></li>
       <li><span>구직급여 1일 상한</span><b>70,568원</b></li>
     </ul>
+    <nav class="hero-nav" aria-label="사이트 바로가기">
+      <a href="guides/">실무 가이드 10편</a>
+      <a href="guides/unemployment-2027-guide.html">2027 실업급여 가이드</a>
+      <a href="guides/2027-minimum-wage.html">2027 최저임금 가이드</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a class="is-alljob" href="https://all-job-kr.vercel.app/" target="_blank" rel="noopener">채용공고 한 번에 보기 — 올잡 ↗</a>
+    </nav>
     <p class="hero-meta">최종 검수: 2027년 1월 1일 · 2027년 최저임금·고용보험법·근로기준법 기준</p>
   </div>
 </header>
@@ -619,6 +626,57 @@
   </section>
 
   <!-- ============================================================ -->
+  <!-- 실무 가이드 허브 (칼럼 10편) + 올잡 채용공고 연결                 -->
+  <!-- ============================================================ -->
+  <section class="card guide-hub" id="guides" aria-labelledby="guide-hub-title">
+    <div class="guide-hub-head">
+      <h2 class="guide-hub-title" id="guide-hub-title">실무 가이드 · 2027 노무 칼럼</h2>
+      <a class="guide-hub-more" href="guides/">전체 10편 보기 →</a>
+    </div>
+    <p class="guide-hub-desc">급여명세서, 퇴사 날짜, 알바 인건비에서 막히는 지점을 2027년 공식 수치로 풀어 쓴 해설 10편입니다. 각 글에서 관련 계산기로 바로 이어집니다.</p>
+    <div class="guide-grid">
+      <a class="guide-card" href="guides/2027-minimum-wage.html">
+        <span class="guide-card-cat">최저임금</span>
+        <span class="guide-card-title">2027 최저임금 10,700원 총정리 — 월급·주휴수당·실수령액 참고</span>
+        <span class="guide-card-desc">10,700원이 월급·주휴수당·4대보험 공제에서 어떻게 바뀌는지 숫자로 정리했습니다.</span>
+      </a>
+      <a class="guide-card" href="guides/unemployment-2027-guide.html">
+        <span class="guide-card-cat">실업급여</span>
+        <span class="guide-card-title">2027 실업급여 상·하한액 변화와 2026년 이직자 비교</span>
+        <span class="guide-card-desc">하한 68,480원·상한 70,568원이 이직일 기준으로 어떻게 갈리는지 정리했습니다.</span>
+      </a>
+      <a class="guide-card" href="guides/voluntary-resignation-unemployment.html">
+        <span class="guide-card-cat">실업급여</span>
+        <span class="guide-card-title">자발적 퇴사도 실업급여 받는 법 — 정당한 이직사유 총정리</span>
+        <span class="guide-card-desc">어떤 사유가 인정되고 무엇을 증빙해야 하는지, 퇴사 전에 준비할 순서.</span>
+      </a>
+      <a class="guide-card" href="guides/annual-leave-formula.html">
+        <span class="guide-card-cat">연차·휴가</span>
+        <span class="guide-card-title">입사 1년 미만·이상 연차 개수 계산법 — 월차 11개 vs 15~25개</span>
+        <span class="guide-card-desc">1년 미만 월 1일과 1년 이상 15~25일 공식을 사례와 함께 풀었습니다.</span>
+      </a>
+      <a class="guide-card" href="guides/severance-pay-mistakes.html">
+        <span class="guide-card-cat">퇴직금</span>
+        <span class="guide-card-title">퇴직금 계산할 때 많이 빠뜨리는 5가지 (상여금·연차·통상임금 하한)</span>
+        <span class="guide-card-desc">3개월 임금총액에 들어가는 상여금·연차수당, 통상임금 하한, 재직일수 계산의 함정.</span>
+      </a>
+      <a class="guide-card" href="guides/weekly-holiday-allowance.html">
+        <span class="guide-card-cat">주휴수당</span>
+        <span class="guide-card-title">알바·주 15시간 이상 주휴수당 계산법 &amp; 미지급 대응 가이드</span>
+        <span class="guide-card-desc">주 15시간 기준, 시간별 주휴수당 표, 월급제 알바의 착각, 미지급 시 대응 순서.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="alljob-card" aria-label="올잡 채용공고 바로가기">
+    <div>
+      <b>채용공고 한 번에 보기 — 올잡 (ALL JOB)</b>
+      <span>사람인·잡코리아·인크루트·나라일터·잡알리오·고용24·알바몬·알바천국의 채용·알바 공고를 한 화면에서 검색하는 무료 통합 조회 사이트입니다.</span>
+    </div>
+    <a class="btn btn-primary" href="https://all-job-kr.vercel.app/" target="_blank" rel="noopener">올잡에서 채용공고 보기 ↗</a>
+  </section>
+
+  <!-- ============================================================ -->
   <!-- 약관 · 개인정보 · 면책 · 소개                                    -->
   <!-- ============================================================ -->
   <section class="card legal-card" id="legal" aria-labelledby="legal-title">
@@ -701,11 +759,15 @@
     </div>
 
     <div class="foot-bottom">
-      <nav class="foot-links" aria-label="약관 링크">
-        <a href="#about">소개·문의</a>
-        <a href="#terms">이용약관</a>
-        <a href="#privacy">개인정보처리방침</a>
-        <a href="#disclaimer">면책고지</a>
+      <nav class="foot-links" aria-label="사이트 링크">
+        <a href="guides/">실무 가이드</a>
+        <a href="faq.html">자주 묻는 질문</a>
+        <a href="about.html">소개</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="disclaimer.html">면책고지</a>
+        <a href="contact.html">문의</a>
+        <a href="https://all-job-kr.vercel.app/" target="_blank" rel="noopener">올잡 채용공고 ↗</a>
       </nav>
       <p class="foot-copy">© 2027 올인원 노무·급여 계산기 2027 · 본 계산기는 참고용 추정 도구이며 법률 자문이 아닙니다.</p>
     </div>
